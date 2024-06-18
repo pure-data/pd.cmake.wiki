@@ -30,9 +30,9 @@ pd_add_external(myfft~ fft~/fft~.cpp TARGET myfft_tilde)
 target_link_libraries(myfft_tilde PRIVATE fftw3f)
 ```
 
-# Cross Compilation
-
 # Emscripten
+
+You can also use `pd.cmake` to compile the objects as STATIC libraries. This allows the use of the libraries with emscripten that allows the use of externals in Web Browsers.
 
 # Github Actions
 
