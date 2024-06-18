@@ -1,4 +1,13 @@
 
+# Adding Extra Files
+
+To add files to the external you must use the function `pd_add_datafile`. For example:
+
+``` cmake
+pd_add_external(simple simple/simple.cpp) 
+pd_add_datafile(simple simple/simple-help.pd)
+```
+Copies the `simple-help.pd` to the `PDLIBDIR` if `PD_INSTALL_LIBS` is `True`. 
 
 # Variables
 
