@@ -1,13 +1,4 @@
-
-# Adding Extra Files
-
-To add files to the external you must use the function `pd_add_datafile`. For example:
-
-``` cmake
-pd_add_external(simple simple/simple.cpp) 
-pd_add_datafile(simple simple/simple-help.pd)
-```
-Copies the `simple-help.pd` to the `PDLIBDIR` if `PD_INSTALL_LIBS` is `True`. 
+The repository offers a set of script to facilitate the creation of CMake projects to compile Pure Data externals. CMake is a free, open-source and cross-platform system that allows to generate makefiles and projects for many OS and build systems and/or IDEs (Unix makefile, XCode, Visual Studio, Code::Blocks, etc.). So the goal of the pd.cmake is to offer a system that allows to easily and quickly create projects for developing and compiling Pd externals on the environment of your choice.
 
 # Variables
 
@@ -29,6 +20,33 @@ This will not work, the correct is something like this:
 pd_add_external(myfft~ fft~/fft~.cpp TARGET myfft_tilde)
 target_link_libraries(myfft_tilde PRIVATE fftw3f)
 ```
+
+### Defining Variables
+
+You have mainly two ways to define these variables. 
+
+* Using the `-D` flag in the configuration process, something like:
+
+``` bash
+cmake . -B build -DPD_INSTALL_LIBS=True 
+```
+to set PD_INSTALL_LIBS as True.
+
+* Using the `set` command:
+
+``` cmake
+set(PD_INSTALL_LIBS True)
+```
+
+# Adding Extra Files
+
+To add files to the external you must use the function `pd_add_datafile`. For example:
+
+``` cmake
+pd_add_external(simple simple/simple.cpp) 
+pd_add_datafile(simple simple/simple-help.pd)
+```
+Copies the `simple-help.pd` to the `PDLIBDIR` if `PD_INSTALL_LIBS` is `True`. 
 
 # Emscripten
 
