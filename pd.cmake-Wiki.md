@@ -1,4 +1,26 @@
 
+
+# Variables
+
+- `PD_CMAKE_PATH`: Define the `PATH` where is located _pd.cmake_.
+- `PD_SOURCES_PATH`: Define the `PATH` where is located `m_pd.h`.
+- `PDLIBDIR`: Define the `PATH` where the externals should be installed.
+- `PDBINDIR`: Define the `PATH` where is located `pd.dll` or `pd64.dll` (Just for Windows).
+- `PD_FLOATSIZE`: Define the float size (32 or 64).
+- `PD_INSTALL_LIBS`: Define if we must install the externals in `PDLIBDIR` or not (True or False).
+- `PD_ENABLE_TILDE_TARGET_WARNING`: Enable/Disable a warning when using target name with `~`. `pd.cmake` automatically replaces `~` with `_tilde` but it keeps the default warning because, if you do something like this:
+
+``` cmake
+pd_add_external(myfft~ fft~/fft~.cpp)
+target_link_libraries(myfft~ PRIVATE fftw3f)
+```
+This will not work, the correct is something like this:
+
+``` cmake
+pd_add_external(myfft~ fft~/fft~.cpp TARGET myfft_tilde)
+target_link_libraries(myfft_tilde PRIVATE fftw3f)
+```
+
 # Cross Compilation
 
 # Emscripten
