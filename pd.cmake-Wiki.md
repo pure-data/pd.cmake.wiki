@@ -1,10 +1,9 @@
 
-## Cross Compilation
+# Cross Compilation
 
-## Emscripten
+# Emscripten
 
-## Github Actions
-
+# Github Actions
 
 **1. Create Necessary Folders:**
 
