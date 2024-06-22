@@ -50,7 +50,7 @@ pd_add_datafile(simple simple/simple-help.pd)
 ```
 Copies the `simple-help.pd` to the `PDLIBDIR` if `PD_INSTALL_LIBS` is `True`. 
 
-# Standalone Applications with Externals
+# Static Libraries for Externals Objects
 
 With `pd.cmake` you can build externals libraries as STATIC libraries. This mean that it is possible to easily build standalone applications without any dynamic library requirement (`.so`, `.dylib`, `.dll`). To build the dynamic object (`.a`) set the variable `PD_BUILD_STATIC_OBJECTS=ON`. You can use the flag `-DPD_BUILD_STATIC_OBJECTS=ON` from command line or inside the `CMakeLists.txt`:
 
