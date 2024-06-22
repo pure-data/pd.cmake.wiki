@@ -60,8 +60,11 @@ set(PD_BUILD_STATIC_OBJECTS ON)
 When compiling a library, `pd.cmake` adds all objects of the library (defined by ```project(mylibrary)```) to a variable called `${PROJECT_NAME}_STATIC_LIBRARIES`. To statically link all objects in your app you can use this:
 
 ``` cmake
-get_property(all_static_targets GLOBAL PROPERTY "${PROJECT_NAME}_STATIC_LIBRARIES") # get all external objects targets
-target_link_libraries(MyApp PRIVATE all_static_targets) # link all objects
+# 1) First, get all external object targets and save them in the variable all_static_targets
+get_property(all_static_targets GLOBAL PROPERTY "${PROJECT_NAME}_STATIC_LIBRARIES") 
+# 2) Then, link them.
+target_link_libraries(MyApp PRIVATE all_static_targets) # Link all objects
+
 ```
 
 ## Emscripten
