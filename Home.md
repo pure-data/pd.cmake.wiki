@@ -1,4 +1,6 @@
-The repository offers a set of script to facilitate the creation of CMake projects to compile Pure Data externals. CMake is a free, open-source and cross-platform system that allows to generate makefiles and projects for many OS and build systems and/or IDEs (Unix makefile, XCode, Visual Studio, Code::Blocks, etc.). So the goal of the pd.cmake is to offer a system that allows to easily and quickly create projects for developing and compiling Pd externals on the environment of your choice.
+### Welcome to pd.cmake Wiki
+
+The repository offers a set of script to facilitate the creation of CMake projects to compile Pure Data externals. CMake is a free, open-source and cross-platform system that allows to generate makefiles and projects for many OS and build systems and/or IDEs (Unix makefile, XCode, Visual Studio, etc.). So the goal of the pd.cmake is to offer a system that allows to easily and quickly create projects for developing and compiling Pd externals on the environment of your choice.
 
 # Variables
 
@@ -48,9 +50,23 @@ pd_add_datafile(simple simple/simple-help.pd)
 ```
 Copies the `simple-help.pd` to the `PDLIBDIR` if `PD_INSTALL_LIBS` is `True`. 
 
-# Emscripten
+# Standalone Applications with Externals
 
-You can also use `pd.cmake` to compile the objects as STATIC libraries. This allows the use of the libraries with emscripten that allows the use of externals in Web Browsers.
+With `pd.cmake` you can build externals libraries as STATIC libraries. This mean that it is possible to easily build standalone applications without any dynamic library requirement (`.so`, `.dylib`, `.dll`). To build the dynamic object (`.a`) set the variable `PD_BUILD_STATIC_OBJECTS=ON`. You can use the flag `-DPD_BUILD_STATIC_OBJECTS=ON` from command line or inside the `CMakeLists.txt`:
+
+``` cmake
+set(PD_BUILD_STATIC_OBJECTS ON)
+```
+When compiling a library, `pd.cmake` adds all objects of the library (defined by ```${PROJECT_NAME}_STATIC_LIBRARIES```) to a variable called `mylibrary_static`. To statically link all objects in your app you can use this:
+
+``` cmake
+get_property(all_static_targets GLOBAL PROPERTY "${PROJECT_NAME}_STATIC_LIBRARIES")
+target_link_libraries(MyApp PRIVATE all_static_targets) 
+```
+
+## Emscripten
+
+When using Emscripten, `pd.cmake` will build static libraries. These libraries can then be used with Emscripten to enable the use of external components in web browsers. You just need to link the objects 
 
 # Github Actions
 
