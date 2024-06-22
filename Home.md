@@ -9,7 +9,7 @@ The repository offers a set of script to facilitate the creation of CMake projec
 - `PDLIBDIR`: Define the `PATH` where the externals should be installed.
 - `PDBINDIR`: Define the `PATH` where is located `pd.dll` or `pd64.dll` (Just for Windows).
 - `PD_FLOATSIZE`: Define the float size (32 or 64).
-- `PD_INSTALL_LIBS`: Define if we must install the externals in `PDLIBDIR` or not (True or False).
+- `PD_INSTALL_LIBS`: Define if we must install the externals in `PDLIBDIR` or not (True|On or False|Off).
 - `PD_ENABLE_TILDE_TARGET_WARNING`: Enable/Disable a warning when using target name with `~`. `pd.cmake` automatically replaces `~` with `_tilde` but it keeps the default warning because, if you do something like this:
 
 ``` cmake
@@ -30,14 +30,14 @@ You have mainly two ways to define these variables.
 * Using the `-D` flag in the configuration process, something like:
 
 ``` bash
-cmake . -B build -DPD_INSTALL_LIBS=True 
+cmake . -B build -DPD_INSTALL_LIBS=ON 
 ```
 to set PD_INSTALL_LIBS as True.
 
 * Using the `set` command:
 
 ``` cmake
-set(PD_INSTALL_LIBS True)
+set(PD_INSTALL_LIBS ON)
 ```
 
 # Adding Extra Files
